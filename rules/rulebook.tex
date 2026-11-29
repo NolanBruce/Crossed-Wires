@@ -3,17 +3,13 @@
 \documentclass[11pt,letterpaper,american,twocolumn]{article}
 \usepackage[T1]{fontenc}
 \usepackage{textcomp}
-\usepackage[utf8]{luainputenc}
+\usepackage[utf8]{inputenc}
 \usepackage{array}
 
 \makeatletter
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
-% Backwards compatibility for LuaTeX < 0.90
-\@ifundefined{pageheight}{\let\pageheight\pdfpageheight}{}
-\@ifundefined{pagewidth}{\let\pagewidth\pdfpagewidth}{}
-\pageheight\paperheight
-\pagewidth\paperwidth
+\special{papersize=\the\paperwidth,\the\paperheight}
 
 \newcommand{\noun}[1]{\textsc{#1}}
 %% Because html converters don't know tabularnewline
@@ -67,15 +63,15 @@
 
 \subsection{Description}
 \begin{enumerate}
-\item This is an economic, network-building game. Players are investors
-in competing wireless infrastructure companies. To fund operations,
-players issue shares, enabling companies to expand their network,
-secure access to new areas by building towers, and generate payouts
-by expanding to cities. As networks grow in value, so do the value
-of the companies' shares. However, this comes with risk as issuing
-shares dilutes initial equity and creates openings for opportunistic
-cross-investors seeking to funnel that money into their own pockets
-via leasing rival companies' infrastructures.\\
+\item Crossed Wires is an economic, network-building game for 3-6 players
+who take the role of investors in competing telecommunication companies.
+To fund operations, players issue shares, enabling companies to expand
+their network, secure access to new areas by building towers, and
+generate payouts. As networks grow in value, so do the value of the
+companies' shares. However, this comes with risks as issuing shares
+dilutes initial equity and creates openings for opportunistic cross-investors
+seeking to funnel that money into their own pockets via leasing rival
+companies' infrastructures.\\
 \\
 The game end is triggered when either a) all shares of one company
 have been issued or b) all players pass consecutively.
@@ -101,12 +97,12 @@ have been issued or b) all players pass consecutively.
 \end{itemize}
 \item Hex value markers
 \begin{itemize}
-\item Rules describe stacked chips, but wooden cubes will do
+\item Ideally something stackable (wooden cylinders, chips, etc.)
 \end{itemize}
 \item Map
 \begin{itemize}
-\item Included file is scaled to mini-chips hex value markers. Adjust if
-needed.
+\item Included file is scaled for using 15mm-wide cylinders as hex value
+markers. Adjust if needed.
 \end{itemize}
 \end{itemize}
 
@@ -122,11 +118,11 @@ of coverage. There are four types of hexes: starting (black), mountain
 \subsubsection{Network}\label{subsec:Network}
 \begin{enumerate}
 \item A company-controlled hex represents exclusive rights to infrastructure
-in that area. Control is indicated by a stack of 1-5 chips with the
-company’s cube on top. A company’s \noun{Network} is the collection
+in that area. Control is indicated by a stack of 1-5 cylinders with
+the company’s cube on top. A company’s \noun{Network} is the collection
 of all hexes it controls.
 \item A given hex’s value\label{enu:Hex-value} is equal to the number of
-chips on the hex.
+cylinders on the hex.
 \item All companies are considered to control the starting (central, black)
 hex, which has a hex value of \$5.
 \item Besides the starting hex, only one company may control any given hex.
@@ -292,8 +288,9 @@ the number of shares issued for the company.
 that no company controls.
 \item Choose a hex value (\ref{enu:Hex-value}).
 \item Pay \$4 x that value from the company treasury to the bank.
-\item Stack a number of chips equal to the chosen value on the target hex.
-\item Place one cube for the company on top of the stack of chips, indicating
+\item Stack a number of cylinders equal to the chosen value on the target
+hex.
+\item Place one cube for the company on top of the stack of cylinders, indicating
 the company now controls that hex.
 \item \label{enu:city-payout}If the company expands into a city hex, all
 players who control shares in the acting company receive from the
