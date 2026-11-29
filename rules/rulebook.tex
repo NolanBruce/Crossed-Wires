@@ -3,13 +3,17 @@
 \documentclass[11pt,letterpaper,american,twocolumn]{article}
 \usepackage[T1]{fontenc}
 \usepackage{textcomp}
-\usepackage[utf8]{inputenc}
+\usepackage[utf8]{luainputenc}
 \usepackage{array}
 
 \makeatletter
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
-\special{papersize=\the\paperwidth,\the\paperheight}
+% Backwards compatibility for LuaTeX < 0.90
+\@ifundefined{pageheight}{\let\pageheight\pdfpageheight}{}
+\@ifundefined{pagewidth}{\let\pagewidth\pdfpagewidth}{}
+\pageheight\paperheight
+\pagewidth\paperwidth
 
 \newcommand{\noun}[1]{\textsc{#1}}
 %% Because html converters don't know tabularnewline
@@ -327,9 +331,8 @@ network(s) to an empty hex.
 through any combination of networks to the target hex. Therefore,
 if a company already has access to a given hex, it may not lease network
 to said hex.
-\item The cost of leasing network is the network value of the hexes used.
-The acting company must pay this value to the owner(s) of the leased
-network, equal to the value of their leased network.
+\item The cost of leasing network is \$1 per hex leased. The acting company
+must pay this to the owner(s) of the leased network.
 \begin{enumerate}
 \item If they cannot afford this cost, they cannot take the action.
 \item If after leasing network, the company does not have enough money to
@@ -337,7 +340,7 @@ expand onto the target hex, they cannot take the action.
 \end{enumerate}
 \item \label{enu:leased-network-payout}After leasing network, all players
 who control a share for a company whose network was leased receive
-a payout per share of the total value of the company's leased network.
+a payout per share of \$1 per hex leased.
 \end{enumerate}
 
 \subsection{Leverage Share}\label{subsec:Leverage-Share}
